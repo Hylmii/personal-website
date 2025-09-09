@@ -13,6 +13,4 @@ export { AboutSection } from './sections/AboutSection';
 export { SkillsSection } from './sections/SkillsSection';
 export { PortfolioSection } from './sections/PortfolioSection';
 export { ExperienceSection } from './sections/ExperienceSection';
-export { ActivitySection } from './sections/ActivitySection';
-export { TestimonialsSection } from './sections/TestimonialsSection';
 export { Contact } from './sections/Contact';

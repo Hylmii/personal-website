@@ -2,229 +2,168 @@
 
 import { motion } from 'framer-motion';
 import { Section } from '../ui/Section';
-import { SectionTitle } from '../ui/SectionTitle';
 import { skills } from '@/data/portfolio';
-import { DevOpsIcons } from '../ui/DevOpsIcons';
-import { BackgroundEffects } from '../ui/BackgroundEffects';
-import { FloatingElements } from '../ui/FloatingElements';
+import { 
+  CloudIcon, 
+  ShieldCheckIcon, 
+  CogIcon, 
+  ChartBarIcon,
+  CommandLineIcon,
+  UserGroupIcon 
+} from '@heroicons/react/24/outline';
 
-const skillIcons: { [key: string]: string } = {
-  'HTML': '🌐',
-  'CSS': '🎨',
-  'JavaScript': '⚡',
-  'React': '⚛️',
-  'Next.js': '🚀',
-  'Tailwind CSS': '💨',
-  'Node.js': '🟢',
-  'Express.js': '🔧',
-  'PostgreSQL': '🐘',
-  'MongoDB': '🍃',
-  'Git': '📚',
-  'Docker': '🐳',
-  'AWS': '☁️',
-  'DevOps': '⚙️',
-  'API Development': '🔌',
-  'Database Design': '🗄️',
-  'Testing': '🧪',
-  'CI/CD': '🔄',
-  'Agile': '📋',
-  'Problem Solving': '🧩',
-  'Team Leadership': '👥',
-  'Communication': '💬'
-};
+const skillCategories = [
+  {
+    icon: ShieldCheckIcon,
+    title: "Cybersecurity",
+    color: "from-red-500 to-red-600",
+    description: "Security frameworks and threat analysis"
+  },
+  {
+    icon: CloudIcon,
+    title: "Cloud Technologies",
+    color: "from-blue-500 to-blue-600",
+    description: "AWS, Azure, and cloud architecture"
+  },
+  {
+    icon: CogIcon,
+    title: "DevOps & Automation",
+    color: "from-green-500 to-green-600",
+    description: "CI/CD, containerization, and infrastructure"
+  },
+  {
+    icon: CommandLineIcon,
+    title: "Programming",
+    color: "from-purple-500 to-purple-600",
+    description: "Full-stack development and scripting"
+  },
+  {
+    icon: ChartBarIcon,
+    title: "Business Analysis",
+    color: "from-orange-500 to-orange-600",
+    description: "Requirements gathering and process optimization"
+  },
+  {
+    icon: UserGroupIcon,
+    title: "Leadership",
+    color: "from-indigo-500 to-indigo-600",
+    description: "Team management and stakeholder communication"
+  }
+];
 
 export const SkillsSection: React.FC = () => {
   return (
-    <Section id="skills" className="relative overflow-hidden">
-      {/* DevOps Icons Background */}
-      <DevOpsIcons section="skills" size="lg" />
-      
-      {/* Floating Elements */}
-      <FloatingElements count={12} type="numbers" intensity="medium" />
-      
-      {/* Background Effects */}
-      <div className="absolute inset-0 z-0">
-        <BackgroundEffects variant="matrix" intensity="medium" />
-      </div>
-      
-      {/* Enhanced DevOps Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950">
-        {/* Kubernetes-like network nodes */}
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" viewBox="0 0 1000 1000">
-            {[...Array(12)].map((_, i) => {
-              const x = (i % 4) * 250 + 125;
-              const y = Math.floor(i / 4) * 250 + 125;
-              return (
-                <g key={i}>
-                  <motion.circle
-                    cx={x}
-                    cy={y}
-                    r="4"
-                    fill="rgba(59, 130, 246, 0.3)"
-                    animate={{
-                      scale: [1, 1.5, 1],
-                      opacity: [0.3, 0.8, 0.3],
-                    }}
-                    transition={{
-                      duration: 3 + (i * 0.2),
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
-                  {i < 11 && (
-                    <motion.line
-                      x1={x}
-                      y1={y}
-                      x2={(((i + 1) % 4) * 250 + 125)}
-                      y2={(Math.floor((i + 1) / 4) * 250 + 125)}
-                      stroke="rgba(6, 182, 212, 0.2)"
-                      strokeWidth="1"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{
-                        duration: 2,
-                        delay: i * 0.3,
-                        repeat: Infinity,
-                        repeatType: "reverse"
-                      }}
-                    />
-                  )}
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-        
-        {/* Terminal-like commands floating */}
-        <div className="absolute inset-0 overflow-hidden">
-          {['kubectl get pods', 'docker build .', 'terraform apply', 'git commit -m', 'npm run build'].map((cmd, i) => (
-            <motion.div
-              key={cmd}
-              className="absolute text-green-400/20 font-mono text-xs"
-              style={{
-                left: `${10 + i * 18}%`,
-                top: `${20 + (i % 3) * 30}%`
-              }}
-              animate={{
-                y: [0, -20, 0],
-                opacity: [0.1, 0.4, 0.1],
-                x: [0, 10, 0],
-              }}
-              transition={{ 
-                duration: 6 + i, 
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              $ {cmd}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* DevOps pipeline visualization */}
-        <div className="absolute bottom-10 left-0 right-0 opacity-5">
-          <div className="flex justify-center items-center space-x-8">
-            {['Code', 'Build', 'Test', 'Deploy'].map((stage, i) => (
-              <motion.div
-                key={stage}
-                className="flex items-center"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
-                transition={{ delay: i * 0.5 }}
-              >
-                <div className="w-8 h-8 rounded-full bg-cyan-400/30 flex items-center justify-center text-xs text-cyan-200">
-                  {i + 1}
-                </div>
-                {i < 3 && (
-                  <motion.div
-                    className="w-16 h-0.5 bg-cyan-400/30"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: i * 0.5 + 0.3, duration: 0.5 }}
-                  />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="relative z-10">
+    <Section id="skills" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
+          className="text-center mb-16"
         >
-          <SectionTitle
-            title="Skills & Technologies"
-            subtitle="Tools and technologies I work with"
-          />
+          <h2 className="font-display text-3xl lg:text-5xl text-gray-900 mb-6">
+            Technical Expertise
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Comprehensive skill set across cybersecurity, cloud technologies, and enterprise solutions
+          </p>
+        </motion.div>
 
-          <div className="space-y-12">
-            {skills.map((category, categoryIndex) => (
+        {/* Skill Categories Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {skillCategories.map((category, index) => {
+            const Icon = category.icon;
+            return (
               <motion.div
-                key={category.category}
+                key={category.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: categoryIndex * 0.2, duration: 0.6 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
+                className="group bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-xl transition-all duration-300 border border-gray-100"
               >
-                <h3 className="font-heading text-2xl md:text-3xl text-gradient-primary mb-8 text-center tracking-tight">
-                  {category.category}
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-                  {category.items.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.8, rotateY: -180 }}
-                      whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-                      transition={{ 
-                        delay: (categoryIndex * 0.1) + (skillIndex * 0.05), 
-                        duration: 0.6,
-                        type: "spring",
-                        stiffness: 100
-                      }}
-                      viewport={{ once: true }}
-                      whileHover={{ 
-                        scale: 1.08,
-                        rotateY: 10,
-                        boxShadow: "0 10px 30px rgba(6, 182, 212, 0.3)"
-                      }}
-                      className="bg-slate-800/40 backdrop-blur-md border border-cyan-500/20 rounded-xl p-4 text-center hover:bg-gradient-to-br hover:from-cyan-900/40 hover:to-blue-900/40 hover:border-cyan-400/60 transition-all duration-300 cursor-pointer relative overflow-hidden group"
-                    >
-                      {/* Scanning line effect */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"
-                        initial={{ x: "-100%" }}
-                        whileHover={{ x: "100%" }}
-                        transition={{ duration: 0.6 }}
-                      />
-                      
-                      <motion.div 
-                        className="text-3xl mb-2 relative z-10"
-                        whileHover={{ 
-                          scale: 1.2,
-                          rotate: [0, -10, 10, 0],
-                        }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        {skillIcons[skill] || '💻'}
-                      </motion.div>
-                      
-                      <span className="font-body text-sm font-medium text-amber-100/90 relative z-10 group-hover:text-cyan-100 transition-colors tracking-wide">
-                        {skill}
-                      </span>
-                      
-                      {/* Progress bar at bottom */}
-                      <motion.div
-                        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-                        style={{ transformOrigin: "left" }}
-                      />
-                    </motion.div>
-                  ))}
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${category.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                  <Icon className="w-6 h-6 text-white" />
                 </div>
+                <h3 className="font-semibold text-gray-900 mb-2">{category.title}</h3>
+                <p className="text-gray-600 text-sm">{category.description}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Detailed Skills */}
+        <div className="space-y-12">
+          {skills.map((skillGroup, groupIndex) => (
+            <motion.div
+              key={skillGroup.category}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: groupIndex * 0.2 }}
+              viewport={{ once: true }}
+              className="bg-gray-50 rounded-3xl p-8"
+            >
+              <h3 className="font-heading text-2xl text-gray-900 mb-8 text-center">
+                {skillGroup.category}
+              </h3>
+              
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {skillGroup.items.map((skill, skillIndex) => (
+                  <motion.div
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ 
+                      duration: 0.4, 
+                      delay: groupIndex * 0.2 + skillIndex * 0.05 
+                    }}
+                    viewport={{ once: true }}
+                    whileHover={{ scale: 1.05 }}
+                    className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-gray-800 text-sm">{skill}</span>
+                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Certifications Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+          viewport={{ once: true }}
+          className="mt-20 bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl p-8 lg:p-12 text-white text-center"
+        >
+          <h3 className="font-heading text-2xl lg:text-3xl mb-6">
+            Industry Certifications
+          </h3>
+          <p className="text-blue-100 mb-8 text-lg max-w-3xl mx-auto">
+            Continuously updating my skills with the latest industry certifications and best practices
+          </p>
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              "AWS Certified",
+              "CISSP",
+              "CompTIA Security+",
+              "ITIL Foundation"
+            ].map((cert, index) => (
+              <motion.div
+                key={cert}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 1 + index * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20"
+              >
+                <div className="text-lg font-semibold">{cert}</div>
               </motion.div>
             ))}
           </div>
